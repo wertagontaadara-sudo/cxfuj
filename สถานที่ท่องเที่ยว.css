@@ -1,0 +1,265 @@
+:root {
+    --teal-900: #063f4a;
+    --teal-700: #0b7285;
+    --teal-500: #15aabf;
+    --sand: #fff8ec;
+    --coral: #ff8a65;
+    --text: #1f3a42;
+    --radius: 18px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Prompt', 'Sarabun', sans-serif;
+    color: var(--text);
+    background: var(--sand);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- Header ---------- */
+.header {
+    position: relative;
+    text-align: center;
+    color: #fff;
+    padding: 80px 20px 140px;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,.18) 0, transparent 40%),
+        radial-gradient(circle at 85% 70%, rgba(255,138,101,.35) 0, transparent 45%),
+        linear-gradient(135deg, var(--teal-900), var(--teal-700) 55%, var(--teal-500));
+}
+
+.header-inner { max-width: 800px; margin: 0 auto; }
+
+.badge {
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.18);
+    backdrop-filter: blur(6px);
+    font-size: .9rem;
+    margin-bottom: 18px;
+}
+
+.header h1 {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 600;
+    line-height: 1.3;
+    text-shadow: 0 4px 18px rgba(0,0,0,.25);
+}
+
+.header p {
+    margin-top: 14px;
+    font-weight: 300;
+    font-size: 1.1rem;
+    opacity: .92;
+}
+
+.wave {
+    position: absolute;
+    left: 0; bottom: -1px;
+    width: 100%; height: 90px;
+    fill: var(--sand);
+}
+
+/* ---------- Menu ---------- */
+.menu-container {
+    max-width: 1100px;
+    width: 100%;
+    margin: -50px auto 40px;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 20px;
+    align-content: start;
+    position: relative;
+    z-index: 2;
+}
+
+.dropdown {
+    position: relative;
+}
+
+.dropbtn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 22px 16px;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--teal-900);
+    background: #fff;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    box-shadow: 0 10px 28px rgba(6,63,74,.12);
+    transition: transform .25s, box-shadow .25s, background .25s, color .25s;
+}
+
+.dropbtn .icon { font-size: 1.5rem; }
+.dropbtn .arrow { font-size: .8rem; transition: transform .25s; }
+
+.dropdown:hover .dropbtn,
+.dropdown.open .dropbtn {
+    transform: translateY(-4px);
+    background: linear-gradient(135deg, var(--teal-700), var(--teal-500));
+    color: #fff;
+    box-shadow: 0 16px 34px rgba(11,114,133,.35);
+}
+
+.dropdown:hover .arrow,
+.dropdown.open .arrow { transform: rotate(180deg); }
+
+.dropdown-content {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0; right: 0;
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 8px;
+    box-shadow: 0 18px 40px rgba(6,63,74,.2);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity .25s, transform .25s, visibility .25s;
+    z-index: 10;
+}
+
+/* พื้นที่เชื่อมระหว่างปุ่มกับเมนู ไม่ให้เมนูหายตอนเลื่อนเมาส์ */
+.dropdown-content::before {
+    content: "";
+    position: absolute;
+    top: -12px; left: 0; right: 0;
+    height: 12px;
+}
+
+.dropdown:hover .dropdown-content,
+.dropdown.open .dropdown-content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-content a {
+    display: block;
+    padding: 12px 16px;
+    color: var(--text);
+    text-decoration: none;
+    border-radius: 12px;
+    font-size: .98rem;
+    transition: background .2s, color .2s, padding-left .2s;
+}
+
+.dropdown-content a:hover {
+    background: #e6f7fa;
+    color: var(--teal-700);
+    padding-left: 22px;
+}
+
+/* ---------- Content ---------- */
+.content {
+    flex: 1;
+    width: 100%;
+    max-width: 1100px;
+    margin: 20px auto 50px;
+    padding: 40px 44px;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: 0 10px 28px rgba(6,63,74,.08);
+    min-height: 320px;
+}
+
+.content h2 {
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: var(--teal-900);
+    padding-bottom: 14px;
+    margin-bottom: 22px;
+    border-bottom: 3px solid var(--coral);
+    display: inline-block;
+}
+
+.content h3 {
+    margin: 26px 0 10px;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--teal-700);
+}
+
+.content p {
+    line-height: 1.9;
+    margin-bottom: 14px;
+    font-weight: 300;
+    font-size: 1.05rem;
+}
+
+/* แถวบน: รูปซ้าย เนื้อหาขวา */
+.content-row {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 36px;
+    align-items: start;
+    margin-bottom: 10px;
+}
+
+.image-box {
+    margin: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(6,63,74,.15);
+}
+
+.image-box img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 260px;
+    object-fit: cover;
+}
+
+.image-placeholder {
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 2.6rem;
+    color: var(--teal-700);
+    background: #e6f7fa;
+    border: 2px dashed var(--teal-500);
+    border-radius: var(--radius);
+}
+
+.image-placeholder span { font-size: 1rem; }
+
+.content-text h3:first-child,
+.content-full h3:first-child { margin-top: 0; }
+
+@media (max-width: 800px) {
+    .content-row { grid-template-columns: 1fr; gap: 22px; }
+}
+
+@media (max-width: 600px) {
+    .content { margin: 10px 16px 40px; width: auto; padding: 28px 22px; }
+}
+
+/* ---------- Footer ---------- */
+.footer {
+    text-align: center;
+    padding: 24px;
+    font-size: .9rem;
+    color: #fff;
+    background: var(--teal-900);
+}
+
+@media (max-width: 600px) {
+    .header { padding: 60px 16px 120px; }
+    .menu-container { grid-template-columns: 1fr 1fr; gap: 14px; }
+    .dropbtn { padding: 18px 10px; font-size: .95rem; flex-direction: column; gap: 4px; }
+}

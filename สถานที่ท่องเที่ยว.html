@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เว็บไซต์ท่องเที่ยว</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="สถานที่ท่องเที่ยวๅ11.css">
+</head>
+
+<body>
+
+    <!-- หัวข้อเว็บไซต์ -->
+    <header class="header">
+        <div class="header-inner">
+            <span class="badge">🌴 คู่มือท่องเที่ยว</span>
+            <h1>สถานที่ท่องเที่ยวในจังหวัดระนอง</h1>
+            <p>ทะเล ภูเขา บ่อน้ำร้อน และอาหารอร่อย ครบในที่เดียว</p>
+        </div>
+        <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,64 C240,120 480,0 720,48 C960,96 1200,110 1440,50 L1440,120 L0,120 Z"></path>
+        </svg>
+    </header>
+
+    <!-- เมนูหลัก -->
+    <main class="menu-container">
+
+        <div class="dropdown">
+            <button class="dropbtn"><span class="icon">🏝️</span>สถานที่ท่องเที่ยว<span class="arrow">▾</span></button>
+            <div class="dropdown-content">
+                <a href="บ่อน้ำร้อน.html">ภูเก็ต</a>
+                <a href="krabi.html">กระบี่</a>
+                <a href="chiangmai.html">เชียงใหม่</a>
+                <a href="ranong.html">ระนอง</a>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <button class="dropbtn"><span class="icon">🍽️</span>ร้านอาหาร<span class="arrow">▾</span></button>
+            <div class="dropdown-content">
+                <a href="#">ร้านอาหารท้องถิ่น</a>
+                <a href="#">ร้านอาหารทะเล</a>
+                <a href="#">คาเฟ่</a>
+                <a href="#">ร้านอาหารยอดนิยม</a>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <button class="dropbtn"><span class="icon">🏨</span>โรงแรม<span class="arrow">▾</span></button>
+            <div class="dropdown-content">
+                <a href="#">โรงแรม 5 ดาว</a>
+                <a href="#">รีสอร์ต</a>
+                <a href="#">ที่พักราคาประหยัด</a>
+                <a href="#">โฮมสเตย์</a>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <button class="dropbtn"><span class="icon">🛍️</span>ร้านค้า<span class="arrow">▾</span></button>
+            <div class="dropdown-content">
+                <a href="#">ร้านสะดวกซื้อ</a>
+                <a href="#">ตลาดท้องถิ่น</a>
+                <a href="#">ร้านขายของ</a>
+                <a href="#">ห้างสรรพสินค้า</a>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <button class="dropbtn"><span class="icon">🎁</span>ร้านของฝาก<span class="arrow">▾</span></button>
+            <div class="dropdown-content">
+                <a href="#">ของฝากขึ้นชื่อ</a>
+                <a href="#">ขนมพื้นเมือง</a>
+                <a href="#">สินค้าท้องถิ่น</a>
+                <a href="#">ของที่ระลึก</a>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- พื้นที่เขียนเนื้อหา -->
+    <section class="content">
+        <h2>เกี่ยวกับจังหวัดระนอง</h2>
+
+        <!-- แถวบน: รูปภาพ (ซ้าย) + เนื้อหา (ขวา) -->
+        <div class="content-row">
+            <figure class="image-box">
+                <!-- ใส่รูปจริง: ลบ div ด้านล่างนี้ แล้วใช้
+                     <img src="ranong.jpg" alt="จังหวัดระนอง"> -->
+                <div class="image-placeholder"><span>ใส่รูปภาพที่นี่</span></div>
+            </figure>
+
+            <div class="content-text">
+                <h3>หัวข้อเนื้อหา</h3>
+                <p>พิมพ์เนื้อหาเกี่ยวกับจังหวัดระนองที่นี่ เช่น ประวัติความเป็นมา สถานที่ท่องเที่ยวเด่น อาหารขึ้นชื่อ หรือช่วงเวลาที่เหมาะกับการเดินทาง</p>
+                <p>เพิ่มย่อหน้าใหม่ได้ด้วยแท็ก &lt;p&gt;</p>
+            </div>
+        </div>
+
+        <!-- แถวล่าง: เนื้อหาเต็มความกว้าง -->
+        <div class="content-full">
+            <h3>หัวข้อย่อย</h3>
+            <p>พิมพ์เนื้อหาส่วนที่ยาวต่อเนื่องที่นี่ จะแสดงเต็มความกว้างของหน้า</p>
+            <p>เพิ่มย่อหน้าได้อีกตามต้องการ</p>
+        </div>
+    </section>
+
+    <footer class="footer">© 2026 เว็บไซต์ท่องเที่ยว</footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
